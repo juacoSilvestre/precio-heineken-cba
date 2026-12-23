@@ -25,7 +25,11 @@ button[aria-pressed=true]{background:var(--bar);color:var(--bg)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 section{padding:8px 0 36px}
 .row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 7.5em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
-.row .n{font-weight:600}.row .t{display:flex;align-items:center;gap:8px}
+.row .n{font-weight:600;display:flex;align-items:center;gap:6px}
+.map{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;margin:-4px 0;border-radius:50%;color:var(--bar);text-decoration:none}
+.map:hover{background:var(--chip)}.map:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.map svg{width:18px;height:18px}
+#tbl .ch{display:flex;align-items:center;gap:6px}.row .t{display:flex;align-items:center;gap:8px}
 .bar{height:26px;background:var(--bar);border-radius:3px;opacity:.85}
 .row.best .bar{background:var(--red);opacity:1}
 .row .p{text-align:end;font-variant-numeric:tabular-nums}.row .p small{display:block;color:var(--mute);font-size:13px}
@@ -77,7 +81,7 @@ h2{font-size:24px}
 </style></head>
 <body>
 <header><div class="wrap">
-<h1 id="headline">Heineken en Córdoba: el 2x1 de Día es el litro más barato</h1>
+<h1 id="headline">Precios de Heineken en Córdoba</h1>
 <p>Precios de Heineken en las cadenas de supermercados que operan en Córdoba, comparados por tamaño y por precio por litro. Los precios en promo se muestran como precio efectivo por unidad y se actualizan todos los días.</p>
 <div class="figs" id="figs"></div>
 </div></header>
@@ -102,7 +106,7 @@ h2{font-size:24px}
 
 <footer><div class="wrap">
 <p class="legal">BEBER CON MODERACIÓN. PROHIBIDA SU VENTA A MENORES DE 18 AÑOS.</p>
-<p>Precios actualizados automáticamente una vez por día. Última actualización: <b id="upd">…</b> (hora de Córdoba). Fuente: el comparador público <a href="https://pricely.ar/product/7793147571283">Pricely</a>, que publica los precios de la tienda online de cada cadena. Los precios de PedidosYa Market se cargan a mano y muestran su fecha, porque ese sitio no permite la lectura automática. Se excluyen las cadenas sin sucursales en Córdoba.</p>
+<p>Precios actualizados automáticamente una vez por día. Última actualización: <b id="upd">…</b> (hora de Córdoba). Fuente: <a href="https://superprecio.ar/searchgrouped?city=C%C3%B3rdoba&amp;search=heineken">SuperPrecio (superprecio.ar)</a>, que publica precios de sucursal en Córdoba leídos de la tienda online de cada cadena. La botella de 1 L es retornable: puede requerir llevar un envase vacío o pagarlo aparte. Los precios de PedidosYa Market se cargan a mano y muestran su fecha, porque ese sitio no permite la lectura automática.</p>
 <p>Sitio informativo e independiente, sin fines comerciales. No vende productos, no tiene relación con Heineken ni con ninguna de las cadenas mencionadas, y no recibe pagos de ellas. Las marcas y nombres comerciales pertenecen a sus respectivos titulares y se mencionan solo para identificar los productos y los comercios.</p>
 <p>Los precios son orientativos: pueden no coincidir con los de cada sucursal, cambiar sin aviso o contener errores, y las promociones tienen condiciones propias de cada cadena (medio de pago, día, límite de unidades). Antes de comprar, verificá el precio en el comercio. Si sos titular de alguna marca o comercio y querés que corrijamos o quitemos información, escribinos <span id="contact">por el repositorio del sitio en GitHub</span> y lo hacemos.</p>
 </div></footer>
@@ -111,8 +115,10 @@ h2{font-size:24px}
 {
 const SIZES=[{id:'330',label:'Porrón 330 ml',l:.33},{id:'473',label:'Lata 473 ml',l:.473},{id:'710',label:'Lata 710 ml',l:.71},{id:'1000',label:'Botella 1 L',l:1}];
 // Fallback used only if prices.json can't be loaded (e.g. opening the file directly).
-const FALLBACK={updatedAt:'2026-12-23T17:00:03.055Z',items:[["330","Día",2340,4680,"2x1"],["330","Carrefour",4400,4400,""],["330","Vea",4790,4790,""],["330","Disco",5150,5150,""],["330","Jumbo",5150,5150,""],["473","Día",2235,4470,"2x1"],["473","Carrefour",4300,4300,""],["473","ChangoMás",4469,4469,""],["473","Vea",4490,4490,""],["473","Jumbo",4500,4500,""],["710","Día",3225,6450,"2x1"],["710","Carrefour",6200,6200,""],["710","Vea",6390,6390,""],["710","Cordiez",6449,6449,""],["710","ChangoMás",6449,6449,""],["710","Jumbo",6550,6550,""],["710","Disco",7050,7050,""],["1000","ChangoMás",7299,7299,""],["1000","Carrefour",7300,7300,""],["1000","Vea",7390,7390,""],["1000","Jumbo",7738,7738,""],["1000","Disco",7834,7834,""]].map(([size,chain,price,listPrice,promo])=>({size,chain,price,listPrice,promo}))};
+const FALLBACK={updatedAt:'2026-12-23T18:20:11.192Z',items:[["330","Vea",2814,2814,""],["330","Disco",2940,2940,""],["330","Jumbo",2940,2940,""],["330","Carrefour",4400,4400,""],["330","ChangoMás",4679,4679,""],["473","Vea",2694,2694,""],["473","Carrefour",3300,3300,""],["473","ChangoMás",4469,4469,""],["710","Disco",3930,3930,""],["710","Jumbo",3930,3930,""],["710","Carrefour",6200,6200,""],["710","ChangoMás",6449,6449,""],["710","Cordiez",6449,6449,""],["1000","Vea",4434,4434,""],["1000","Jumbo",4606,4606,""],["1000","Disco",4643,4643,""],["1000","Carrefour",7300,7300,""],["1000","ChangoMás",7459,7459,""]].map(([size,chain,price,listPrice,promo])=>({size,chain,price,listPrice,promo}))};
 let BASE=[],UPDATED=null;
+const PIN='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const mapLink=c=>`<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent('Supermercado '+c+' Córdoba, Argentina')}" target="_blank" rel="noopener noreferrer" title="Ver sucursales de ${esc(c)} en Google Maps" aria-label="Ver sucursales de ${esc(c)} en Google Maps">${PIN}</a>`;
 const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
 function load(d){UPDATED=d.updatedAt;BASE=d.items.filter(i=>SIZES.some(z=>z.id===i.size)&&i.price>0).map(i=>({key:i.size+'|'+i.chain,s:i.size,c:i.chain,p:i.price,pr:[i.promo?`${i.promo} (lista ${fmt(i.listPrice)})`:'',i.source==='manual'&&i.checkedAt?`precio del ${new Date(i.checkedAt).toLocaleDateString('es-AR',{day:'numeric',month:'numeric',timeZone:'America/Argentina/Cordoba'})}`:''].filter(Boolean).join(' · ')}))}
 const KEY='heineken-cba-prices';
@@ -130,9 +136,9 @@ function draw(){
  $('tabs').innerHTML=SIZES.map(z=>`<button type="button" data-s="${z.id}" aria-pressed="${z.id===size}">${z.label}</button>`).join('');
  const rows=all.filter(r=>r.s===size).sort((a,b)=>a.p-b.p);
  const max=Math.max(...rows.map(r=>r.p));
- $('bars').innerHTML=rows.map((r,i)=>`<div class="row${i===0?' best':''}"><span class="n">${esc(r.c)}</span><span class="t"><span class="bar" style="width:${(r.p/max*100).toFixed(1)}%"></span>${r.pr?`<span class="promo">${esc(r.pr.split(' (')[0])}</span>`:''}</span><span class="p">${ars(r.p)}<small>(${ars(r.pl)}/L)</small></span></div>`).join('');
+ $('bars').innerHTML=rows.map((r,i)=>`<div class="row${i===0?' best':''}"><span class="n">${esc(r.c)}${mapLink(r.c)}</span><span class="t"><span class="bar" style="width:${(r.p/max*100).toFixed(1)}%"></span>${r.pr?`<span class="promo">${esc(r.pr.split(' (')[0])}</span>`:''}</span><span class="p">${ars(r.p)}<small>(${ars(r.pl)}/L)</small></span></div>`).join('');
  const ranked=[...all].sort((a,b)=>a.pl-b.pl);
- $('tbl').tBodies[0].innerHTML=ranked.slice(0,10).map((r,i)=>`<tr class="${i<3?'top':''}"><td class="rk">${i+1}</td><td class="ch">${esc(r.c)}</td><td class="sz">${SIZES.find(z=>z.id===r.s).label}</td><td class="num pr"><input id="p-${r.key.replace('|','-')}" data-k="${esc(r.key)}" inputmode="numeric" aria-label="Precio ${esc(r.c)} ${r.s}" value="${Math.round(r.p)}" class="${r.edited?'changed':''}"></td><td class="num pl">${ars(r.pl)}</td><td class="pm">${esc(r.pr)}</td></tr>`).join('');
+ $('tbl').tBodies[0].innerHTML=ranked.slice(0,10).map((r,i)=>`<tr class="${i<3?'top':''}"><td class="rk">${i+1}</td><td class="ch">${esc(r.c)}${mapLink(r.c)}</td><td class="sz">${SIZES.find(z=>z.id===r.s).label}</td><td class="num pr"><input id="p-${r.key.replace('|','-')}" data-k="${esc(r.key)}" inputmode="numeric" aria-label="Precio ${esc(r.c)} ${r.s}" value="${Math.round(r.p)}" class="${r.edited?'changed':''}"></td><td class="num pl">${ars(r.pl)}</td><td class="pm">${esc(r.pr)}</td></tr>`).join('');
  const b=ranked[0],full=Math.min(...all.filter(r=>!r.pr).map(r=>r.pl));
  $('headline').textContent=`Heineken en Córdoba: ${b.s==='330'?'el':'la'} ${SIZES.find(z=>z.id===b.s).label.toLowerCase()} de ${b.c} es el litro más barato`;
  $('figs').innerHTML=[[ars(b.pl)+'/L',`mejor oferta: ${b.c}, ${SIZES.find(z=>z.id===b.s).label}`],[ars(full)+'/L','mejor precio sin promo'],[String(new Set(all.map(r=>r.c)).size),'cadenas comparadas']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');

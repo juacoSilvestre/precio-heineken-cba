@@ -1,16 +1,39 @@
 {
-  "updatedAt": "2026-12-23T17:39:09.080Z",
+  "updatedAt": "2026-12-23T18:20:11.192Z",
   "failedSources": [],
   "items": [
     {
       "size": "330",
-      "chain": "Día",
-      "price": 2340,
-      "listPrice": 4680,
-      "promo": "2x1",
-      "url": "https://diaonline.supermercadosdia.com.ar/cerveza-porron-heineken-330-ml-100768/p",
-      "checkedAt": "2026-12-23T10:14:52.609819Z",
-      "source": "pricely"
+      "chain": "Vea",
+      "price": 2814,
+      "listPrice": 2814,
+      "promo": "",
+      "url": "https://superprecio.ar/searchgrouped?search=7793147009137",
+      "product": "Cerveza rubia Heineken 330 ml",
+      "checkedAt": "2026-12-23T18:20:11.187Z",
+      "source": "superprecio"
+    },
+    {
+      "size": "330",
+      "chain": "Disco",
+      "price": 2940,
+      "listPrice": 2940,
+      "promo": "",
+      "url": "https://superprecio.ar/searchgrouped?search=7793147009137",
+      "product": "Cerveza rubia Heineken 330 ml",
+      "checkedAt": "2026-12-23T18:20:11.190Z",
+      "source": "superprecio"
+    },
+    {
+      "size": "330",
+      "chain": "Jumbo",
+      "price": 2940,
+      "listPrice": 2940,
+      "promo": "",
+      "url": "https://superprecio.ar/searchgrouped?search=7793147009137",
+      "product": "Cerveza rubia Heineken 330 ml",
+      "checkedAt": "2026-12-23T18:20:11.190Z",
+      "source": "superprecio"
     },
     {
       "size": "330",
@@ -18,59 +41,43 @@
       "price": 4400,
       "listPrice": 4400,
       "promo": "",
-      "url": "https://www.carrefour.com.ar/cerveza-rubia-heineken-330-ml-281371/p",
-      "checkedAt": "2026-12-23T12:06:52.317773Z",
-      "source": "pricely"
+      "url": "https://superprecio.ar/searchgrouped?search=7793147009137",
+      "product": "Cerveza rubia Heineken 330 ml",
+      "checkedAt": "2026-12-23T18:20:11.190Z",
+      "source": "superprecio"
     },
     {
       "size": "330",
-      "chain": "Vea",
-      "price": 4790,
-      "listPrice": 4790,
+      "chain": "ChangoMás",
+      "price": 4679,
+      "listPrice": 4679,
       "promo": "",
-      "url": "https://www.vea.com.ar/cerveza-heineken-330-ml/p",
-      "checkedAt": "2026-12-23T10:20:07.564418Z",
-      "source": "pricely"
-    },
-    {
-      "size": "330",
-      "chain": "Disco",
-      "price": 5150,
-      "listPrice": 5150,
-      "promo": "",
-      "url": "https://www.disco.com.ar/cerveza-heineken-330-ml/p",
-      "checkedAt": "2026-12-23T10:25:48.487784Z",
-      "source": "pricely"
-    },
-    {
-      "size": "330",
-      "chain": "Jumbo",
-      "price": 5150,
-      "listPrice": 5150,
-      "promo": "",
-      "url": "https://www.jumbo.com.ar/cerveza-heineken-330-ml/p",
-      "checkedAt": "2026-12-23T10:24:05.450795Z",
-      "source": "pricely"
+      "url": "https://superprecio.ar/searchgrouped?search=7793147573133",
+      "product": "Cerveza Rubia Heineken No Retornable 330 Ml",
+      "checkedAt": "2026-12-23T18:20:11.190Z",
+      "source": "superprecio"
     },
     {
       "size": "473",
-      "chain": "Día",
-      "price": 2235,
-      "listPrice": 4470,
-      "promo": "2x1",
-      "url": "https://diaonline.supermercadosdia.com.ar/cerveza-heineken-lata-473-ml-202696/p",
-      "checkedAt": "2026-12-23T10:02:36.252436Z",
-      "source": "pricely"
+      "chain": "Vea",
+      "price": 2694,
+      "listPrice": 2694,
+      "promo": "",
+      "url": "https://superprecio.ar/searchgrouped?search=7793147009199",
+      "product": "Cerveza rubia Heineken 473 ml",
+      "checkedAt": "2026-12-23T18:20:11.190Z",
+      "source": "superprecio"
     },
     {
       "size": "473",
       "chain": "Carrefour",
-      "price": 4300,
-      "listPrice": 4300,
+      "price": 3300,
+      "listPrice": 3300,
       "promo": "",
-      "url": "https://www.carrefour.com.ar/cerveza-rubia-heineken-473-ml-582180/p",
-      "checkedAt": "2026-12-23T10:01:47.4576Z",
-      "source": "pricely"
+      "url": "https://superprecio.ar/searchgrouped?search=7793147009199",
+      "product": "Cerveza rubia Heineken 473 ml",
+      "checkedAt": "2026-12-23T18:20:11.190Z",
+      "source": "superprecio"
     },
     {
       "size": "473",
@@ -78,39 +85,32 @@
       "price": 4469,
       "listPrice": 4469,
       "promo": "",
-      "url": "https://www.masonline.com.ar/cerveza-en-lata-heineken-473cc-2/p",
-      "checkedAt": "2026-12-23T10:01:13.16244Z",
-      "source": "pricely"
-    },
-    {
-      "size": "473",
-      "chain": "Vea",
-      "price": 4490,
-      "listPrice": 4490,
-      "promo": "",
-      "url": "https://www.vea.com.ar/cerveza-heineken-473-ml/p",
-      "checkedAt": "2026-12-23T10:20:06.358076Z",
-      "source": "pricely"
-    },
-    {
-      "size": "473",
-      "chain": "Jumbo",
-      "price": 4500,
-      "listPrice": 4500,
-      "promo": "",
-      "url": "https://www.jumbo.com.ar/cerveza-heineken-473-ml/p",
-      "checkedAt": "2026-12-23T10:24:05.27744Z",
-      "source": "pricely"
+      "url": "https://superprecio.ar/searchgrouped?search=7793147009199",
+      "product": "Cerveza rubia Heineken 473 ml",
+      "checkedAt": "2026-12-23T18:20:11.190Z",
+      "source": "superprecio"
     },
     {
       "size": "710",
-      "chain": "Día",
-      "price": 3225,
-      "listPrice": 6450,
-      "promo": "2x1",
-      "url": "https://diaonline.supermercadosdia.com.ar/cerveza-heineken-lata-710-ml-266935/p",
-      "checkedAt": "2026-12-23T10:03:20.668773Z",
-      "source": "pricely"
+      "chain": "Disco",
+      "price": 3930,
+      "listPrice": 3930,
+      "promo": "",
+      "url": "https://superprecio.ar/searchgrouped?search=7793147571283",
+      "product": "Cerveza rubia Heineken 710 ml",
+      "checkedAt": "2026-12-23T18:20:11.191Z",
+      "source": "superprecio"
+    },
+    {
+      "size": "710",
+      "chain": "Jumbo",
+      "price": 3930,
+      "listPrice": 3930,
+      "promo": "",
+      "url": "https://superprecio.ar/searchgrouped?search=7793147571283",
+      "product": "Cerveza rubia Heineken 710 ml",
+      "checkedAt": "2026-12-23T18:20:11.191Z",
+      "source": "superprecio"
     },
     {
       "size": "710",
@@ -118,19 +118,21 @@
       "price": 6200,
       "listPrice": 6200,
       "promo": "",
-      "url": "https://www.carrefour.com.ar/cerveza-rubia-heineken-710-ml-652328/p",
-      "checkedAt": "2026-12-23T12:03:16.918326Z",
-      "source": "pricely"
+      "url": "https://superprecio.ar/searchgrouped?search=7793147571283",
+      "product": "Cerveza rubia Heineken 710 ml",
+      "checkedAt": "2026-12-23T18:20:11.191Z",
+      "source": "superprecio"
     },
     {
       "size": "710",
-      "chain": "Vea",
-      "price": 6390,
-      "listPrice": 6390,
+      "chain": "ChangoMás",
+      "price": 6449,
+      "listPrice": 6449,
       "promo": "",
-      "url": "https://www.vea.com.ar/cerveza-heineken-rubia-710cc/p",
-      "checkedAt": "2026-12-23T10:19:36.172813Z",
-      "source": "pricely"
+      "url": "https://superprecio.ar/searchgrouped?search=7793147571283",
+      "product": "Cerveza rubia Heineken 710 ml",
+      "checkedAt": "2026-12-23T18:20:11.191Z",
+      "source": "superprecio"
     },
     {
       "size": "710",
@@ -138,49 +140,43 @@
       "price": 6449,
       "listPrice": 6449,
       "promo": "",
-      "url": "https://www.cordiez.com.ar/cerveza-lata-heineken-710-cc/p",
-      "checkedAt": "2026-12-23T10:10:48.191206Z",
-      "source": "pricely"
-    },
-    {
-      "size": "710",
-      "chain": "ChangoMás",
-      "price": 6449,
-      "listPrice": 6449,
-      "promo": "",
-      "url": "https://www.masonline.com.ar/cerveza-rubia-lata-heineken-710-ml-2/p",
-      "checkedAt": "2026-12-23T10:08:54.258226Z",
-      "source": "pricely"
-    },
-    {
-      "size": "710",
-      "chain": "Jumbo",
-      "price": 6550,
-      "listPrice": 6550,
-      "promo": "",
-      "url": "https://www.jumbo.com.ar/cerveza-heineken-rubia-710cc/p",
-      "checkedAt": "2026-12-23T10:23:38.960077Z",
-      "source": "pricely"
-    },
-    {
-      "size": "710",
-      "chain": "Disco",
-      "price": 7050,
-      "listPrice": 7050,
-      "promo": "",
-      "url": "https://www.disco.com.ar/cerveza-heineken-rubia-710cc/p",
-      "checkedAt": "2026-12-23T10:25:19.415814Z",
-      "source": "pricely"
+      "url": "https://superprecio.ar/searchgrouped?search=7793147571283",
+      "product": "Cerveza rubia Heineken 710 ml",
+      "checkedAt": "2026-12-23T18:20:11.191Z",
+      "source": "superprecio"
     },
     {
       "size": "1000",
-      "chain": "ChangoMás",
-      "price": 7299,
-      "listPrice": 7299,
+      "chain": "Vea",
+      "price": 4434,
+      "listPrice": 4434,
       "promo": "",
-      "url": "https://www.masonline.com.ar/cerveza-retornable-heineken-1lt-2/p",
-      "checkedAt": "2026-12-22T10:01:06.694232Z",
-      "source": "pricely"
+      "url": "https://superprecio.ar/searchgrouped?search=7793147000899",
+      "product": "Cerveza rubia Heineken retornable 1 lt",
+      "checkedAt": "2026-12-23T18:20:11.191Z",
+      "source": "superprecio"
+    },
+    {
+      "size": "1000",
+      "chain": "Jumbo",
+      "price": 4606,
+      "listPrice": 4606,
+      "promo": "",
+      "url": "https://superprecio.ar/searchgrouped?search=7793147000899",
+      "product": "Cerveza rubia Heineken retornable 1 lt",
+      "checkedAt": "2026-12-23T18:20:11.191Z",
+      "source": "superprecio"
+    },
+    {
+      "size": "1000",
+      "chain": "Disco",
+      "price": 4643,
+      "listPrice": 4643,
+      "promo": "",
+      "url": "https://superprecio.ar/searchgrouped?search=7793147000899",
+      "product": "Cerveza rubia Heineken retornable 1 lt",
+      "checkedAt": "2026-12-23T18:20:11.191Z",
+      "source": "superprecio"
     },
     {
       "size": "1000",
@@ -188,39 +184,21 @@
       "price": 7300,
       "listPrice": 7300,
       "promo": "",
-      "url": "https://www.carrefour.com.ar/cerveza-rubia-heineken-retornable-1-lt-534635/p",
-      "checkedAt": "2026-12-23T11:03:22.739721Z",
-      "source": "pricely"
+      "url": "https://superprecio.ar/searchgrouped?search=7793147000899",
+      "product": "Cerveza rubia Heineken retornable 1 lt",
+      "checkedAt": "2026-12-23T18:20:11.191Z",
+      "source": "superprecio"
     },
     {
       "size": "1000",
-      "chain": "Vea",
-      "price": 7390,
-      "listPrice": 7390,
+      "chain": "ChangoMás",
+      "price": 7459,
+      "listPrice": 7459,
       "promo": "",
-      "url": "https://www.vea.com.ar/cerveza-heineken-rubia-1lt-ret/p",
-      "checkedAt": "2026-12-23T10:19:29.713063Z",
-      "source": "pricely"
-    },
-    {
-      "size": "1000",
-      "chain": "Jumbo",
-      "price": 7738,
-      "listPrice": 7738,
-      "promo": "",
-      "url": "https://www.jumbo.com.ar/cerveza-heineken-rubia-1lt-ret/p",
-      "checkedAt": "2026-12-23T10:23:33.982421Z",
-      "source": "pricely"
-    },
-    {
-      "size": "1000",
-      "chain": "Disco",
-      "price": 7834,
-      "listPrice": 7834,
-      "promo": "",
-      "url": "https://www.disco.com.ar/cerveza-heineken-rubia-1lt-ret/p",
-      "checkedAt": "2026-12-23T10:25:14.088968Z",
-      "source": "pricely"
+      "url": "https://superprecio.ar/searchgrouped?search=7793147000899",
+      "product": "Cerveza rubia Heineken retornable 1 lt",
+      "checkedAt": "2026-12-23T18:20:11.191Z",
+      "source": "superprecio"
     }
   ]
 }

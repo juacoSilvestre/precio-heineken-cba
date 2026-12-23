@@ -12,9 +12,9 @@ A one-page site that compares Heineken prices at supermarket chains in Córdoba,
 | `scripts/update-prices.mjs` | Collects the prices. It needs Node 20 or later and no packages. |
 | `.github/workflows/update-prices.yml` | Runs the script every day at 07:00 Argentina time and commits `prices.json`. |
 
-Source: [pricely.ar](https://pricely.ar), a public price comparator, for Día, Carrefour, Vea, Disco, Jumbo, Cordiez and ChangoMás. Its robots.txt allows product pages.
+Source: [SuperPrecio](https://superprecio.ar/searchgrouped?city=C%C3%B3rdoba&search=heineken), a price comparator made in Córdoba. It reads branch prices for Córdoba from each chain's online store, and its robots.txt allows automated reading of its search pages. Chains with Heineken prices there: Carrefour, ChangoMás, Cordiez, Disco, Jumbo and Vea. Día has no stores in Córdoba.
 
-La Anónima isn't collected. Its robots.txt disallows its search pages, and its product pages refuse automated requests.
+La Anónima and PedidosYa Market block automated reading. PedidosYa prices can be entered by hand (see below).
 
 If a source fails on a given day, the script keeps that source's previous prices and lists the failure in `failedSources`.
 
@@ -61,9 +61,8 @@ Then open http://localhost:8000. Opening `index.html` directly with a double-cli
 
 ## When it breaks
 
-- **Pricely changes its pages.** The Action log will show `FAIL <source>`. Fix the parsing in `scripts/update-prices.mjs`.
+- **SuperPrecio changes its pages.** The Action log will show `FAIL superprecio`. Fix the parsing in `scripts/update-prices.mjs`.
 - **GitHub pauses the schedule.** It does this after 60 days with no activity in the repo. Re-enable it in the Actions tab.
-- **Adding a chain covered by Pricely.** Add it to `CHAINS` in the script.
 
 ## Keeping it low-risk
 
