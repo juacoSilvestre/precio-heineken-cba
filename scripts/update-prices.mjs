@@ -1,5 +1,5 @@
 // Collects current Heineken prices for supermarket chains in Córdoba and writes prices.json.
-// Source: pricely.ar, which publishes prices from each chain's online store.
+// Source: superprecio.ar, which publishes branch prices for Córdoba from each chain's online store.
 // Runs on Node 20+ with no dependencies: `node scripts/update-prices.mjs`
 
 import { readFile, writeFile } from 'node:fs/promises';
@@ -7,28 +7,13 @@ import { readFile, writeFile } from 'node:fs/promises';
 const OUT = new URL('../prices.json', import.meta.url);
 // Identify ourselves honestly. Set PRICE_BOT_CONTACT (e.g. your repo URL) so site owners can reach you.
 const UA = `precio-h-cba/1.0 (daily price check, once a day${process.env.PRICE_BOT_CONTACT ? '; ' + process.env.PRICE_BOT_CONTACT : ''})`;
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-// Heineken products on pricely.ar, by size (ml).
-const PRICELY = {
-  '330': '7793147009137',  // porrón 330 cc
-  '473': '7793147009199',  // lata 473 cc
-  '710': '7793147571283',  // lata 710 cc
-  '1000': '7793147000899', // botella 1 L
-};
+// Superprecio (superprecio.ar) compares branch prices in Córdoba and its robots.txt
+// allows automated reading of /searchgrouped. One request per day.
+const SEARCH_URL = 'https://superprecio.ar/searchgrouped?city=C%C3%B3rdoba&search=heineken';
 
-// Pricely market name -> name shown on the page. Chains not listed here
-// (Coto, Toledo, SuperUno...) have no stores in Córdoba and are skipped.
-const CHAINS = {
-  Carrefour: 'Carrefour',
-  Cordiez: 'Cordiez',
-  Dia: 'Día',
-  Disco: 'Disco',
-  Jumbo: 'Jumbo',
-  Vea: 'Vea',
-  MasOnline: 'ChangoMás',
-  Libertad: 'Libertad',
-};
+// Superprecio market name -> name shown on the page.
+const CHAINS = { ChangoMas: 'ChangoMás' };
 
 async function get(url, extraHeaders = {}) {
   const res = await fetch(url, { headers: { 'user-agent': UA, 'accept-language': 'es-AR', ...extraHeaders } });
@@ -36,55 +21,43 @@ async function get(url, extraHeaders = {}) {
   return res.text();
 }
 
-// Read the JSON object that starts at text[start] ("{"), respecting strings.
-function readObject(text, start) {
-  let depth = 0, inStr = false;
-  for (let i = start; i < text.length; i++) {
-    const c = text[i];
-    if (inStr) {
-      if (c === '\\') i++;
-      else if (c === '"') inStr = false;
-    } else if (c === '"') inStr = true;
-    else if (c === '{') depth++;
-    else if (c === '}' && --depth === 0) return JSON.parse(text.slice(start, i + 1));
-  }
-  throw new Error('unterminated object');
+// Size in ml from a product title, or null for anything that isn't a single regular Heineken.
+function sizeOf(title) {
+  const t = title.toLowerCase();
+  if (!t.includes('heineken') || /sin alcohol|cero|0[,.]0|\bx\s*\d+\s*un|pack|six/.test(t)) return null;
+  if (/\b710\b/.test(t)) return '710';
+  if (/\b47[35]\b/.test(t)) return '473';
+  if (/\b330\b/.test(t)) return '330';
+  if (/\b1\s*(l|lt|lts|litro)\b|\b1000\b/.test(t)) return '1000';
+  return null;
 }
 
-// Pricely is a Next.js page: the price data sits in self.__next_f.push([1,"..."]) strings.
-async function pricely(size, ean) {
-  await sleep(2000);
-  const html = await get(`https://pricely.ar/product/${ean}`);
-  const chunks = [...html.matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g)]
-    .map(m => JSON.parse(m[1])).join('');
-  const at = chunks.indexOf('"markets":{');
-  if (at < 0) throw new Error(`no markets for ${ean}`);
-  const markets = readObject(chunks, at + '"markets":'.length);
-  const items = [];
-  for (const [market, m] of Object.entries(markets)) {
-    const chain = CHAINS[market];
-    if (!chain) continue;
-    if (!(m.price > 0)) continue;
-    const promo = m.discountPrice > 0 && m.discountPrice < m.price;
-    items.push({
-      size, chain,
-      price: promo ? m.discountPrice : m.price,
-      listPrice: m.price,
-      promo: promo ? (m.discountDetails || 'Oferta') : '',
-      url: m.url || `https://pricely.ar/product/${ean}`,
-      checkedAt: m.updatedAt || null,
-      source: 'pricely',
-    });
+// Each product card carries <script type="application/json" data-sp2d-datos> with every chain's price.
+async function superprecio() {
+  const html = await get(SEARCH_URL);
+  const best = {};
+  for (const m of html.matchAll(/<script type="application\/json" data-sp2d-datos>([\s\S]*?)<\/script>/g)) {
+    let d; try { d = JSON.parse(m[1]); } catch { continue; }
+    const size = sizeOf(d.titulo ?? '');
+    if (!size) continue;
+    for (const v of Object.values(d.detalles ?? {})) {
+      const price = Math.round(Number(v.precioCrudo));
+      if (!(price > 0) || !v.mercado) continue;
+      const chain = CHAINS[v.mercado] ?? v.mercado;
+      const key = size + '|' + chain;
+      // A size can have two products (e.g. returnable and non-returnable 330 ml): keep the cheaper.
+      if (best[key] && best[key].price <= price) continue;
+      best[key] = { size, chain, price, listPrice: price, promo: '',
+        url: `https://superprecio.ar/searchgrouped?search=${encodeURIComponent(d.barcode ?? '')}`,
+        product: String(d.titulo), checkedAt: new Date().toISOString(), source: 'superprecio' };
+    }
   }
-  return items;
+  return Object.values(best);
 }
-
-// La Anónima is not collected automatically: its robots.txt disallows the
-// search pages and its product pages refuse automated requests (HTTP 403).
 
 const previous = await readFile(OUT, 'utf8').then(JSON.parse).catch(() => ({ items: [] }));
 const jobs = [
-  ...Object.entries(PRICELY).map(([size, ean]) => ({ key: `pricely:${size}`, run: () => pricely(size, ean), keep: it => it.source === 'pricely' && it.size === size })),
+  { key: 'superprecio', run: superprecio, keep: it => it.source === 'superprecio' },
 ];
 
 const items = [], failed = [];
@@ -106,6 +79,24 @@ for (const job of jobs) {
 if (failed.length === jobs.length) {
   console.error('Every source failed; prices.json left unchanged.');
   process.exit(1);
+}
+
+// Prices entered by hand (stores that block automated reading, such as PedidosYa Market).
+const MANUAL = new URL('../manual-prices.json', import.meta.url);
+const SIZES = ['330', '473', '710', '1000'];
+try {
+  const manual = JSON.parse(await readFile(MANUAL, 'utf8'));
+  let n = 0;
+  for (const m of manual.items ?? []) {
+    const size = String(m.size), price = Number(m.price), list = Number(m.listPrice || m.price);
+    if (!SIZES.includes(size) || !(price > 0) || !m.chain || !m.date) { console.warn('skip manual item', m); continue; }
+    items.push({ size, chain: String(m.chain), price, listPrice: Math.max(list, price), promo: String(m.promo || ''),
+      url: String(m.url || ''), checkedAt: new Date(m.date + 'T12:00:00-03:00').toISOString(), source: 'manual' });
+    n++;
+  }
+  console.log(`ok   manual: ${n} prices`);
+} catch (e) {
+  if (e.code !== 'ENOENT') console.warn(`FAIL manual-prices.json: ${e.message}`);
 }
 
 items.sort((a, b) => Number(a.size) - Number(b.size) || a.price - b.price);
