@@ -1,0 +1,4 @@
+{
+  "_ayuda": "Precios cargados a mano. size: 330, 473, 710 o 1000 (ml). price: lo que se paga por unidad. listPrice: precio sin descuento (opcional). promo: texto corto, por ejemplo '20% off' (opcional). date: dia en que viste el precio, AAAA-MM-DD.",
+  "items": []
+}

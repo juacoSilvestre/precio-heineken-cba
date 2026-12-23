@@ -8,6 +8,7 @@ A one-page site that compares Heineken prices at supermarket chains in Córdoba,
 |---|---|
 | `index.html` | The page. It loads `prices.json`, and if it can't, it uses a built-in copy of the prices. |
 | `prices.json` | Today's prices. The daily job rewrites it. |
+| `manual-prices.json` | Prices you enter by hand, for stores that block automated reading. |
 | `scripts/update-prices.mjs` | Collects the prices. It needs Node 20 or later and no packages. |
 | `.github/workflows/update-prices.yml` | Runs the script every day at 07:00 Argentina time and commits `prices.json`. |
 
@@ -16,6 +17,21 @@ Source: [pricely.ar](https://pricely.ar), a public price comparator, for Día, C
 La Anónima isn't collected. Its robots.txt disallows its search pages, and its product pages refuse automated requests.
 
 If a source fails on a given day, the script keeps that source's previous prices and lists the failure in `failedSources`.
+
+## Prices entered by hand
+
+Some stores block automated reading, such as PedidosYa Market. Their prices go in `manual-prices.json`, which you can edit on GitHub with the pencil icon. Add one entry per size:
+
+```json
+{ "chain": "PedidosYa Market", "size": "710", "price": 5200, "listPrice": 6500, "promo": "20% off", "date": "2026-12-23",
+  "url": "https://www.pedidosya.com.ar/restaurantes/cordoba/pedidosya-market-25-de-mayo-bb184a2a-707c-4e62-86e8-0003e06e57af-menu" }
+```
+
+- `size` is 330, 473, 710 or 1000.
+- `listPrice`, `promo` and `url` are optional.
+- `date` is the day you saw the price. The page shows it next to the price.
+
+The prices appear on the site after the next daily run, or straight away if you run **Actions → Update prices**. Hand-entered prices don't update themselves, so refresh or delete them when they get old.
 
 ## Publish on GitHub Pages (free)
 

@@ -102,7 +102,7 @@ h2{font-size:24px}
 
 <footer><div class="wrap">
 <p class="legal">BEBER CON MODERACIÓN. PROHIBIDA SU VENTA A MENORES DE 18 AÑOS.</p>
-<p>Precios actualizados automáticamente una vez por día. Última actualización: <b id="upd">…</b> (hora de Córdoba). Fuente: el comparador público <a href="https://pricely.ar/product/7793147571283">Pricely</a>, que publica los precios de la tienda online de cada cadena. Se excluyen las cadenas sin sucursales en Córdoba.</p>
+<p>Precios actualizados automáticamente una vez por día. Última actualización: <b id="upd">…</b> (hora de Córdoba). Fuente: el comparador público <a href="https://pricely.ar/product/7793147571283">Pricely</a>, que publica los precios de la tienda online de cada cadena. Los precios de PedidosYa Market se cargan a mano y muestran su fecha, porque ese sitio no permite la lectura automática. Se excluyen las cadenas sin sucursales en Córdoba.</p>
 <p>Sitio informativo e independiente, sin fines comerciales. No vende productos, no tiene relación con Heineken ni con ninguna de las cadenas mencionadas, y no recibe pagos de ellas. Las marcas y nombres comerciales pertenecen a sus respectivos titulares y se mencionan solo para identificar los productos y los comercios.</p>
 <p>Los precios son orientativos: pueden no coincidir con los de cada sucursal, cambiar sin aviso o contener errores, y las promociones tienen condiciones propias de cada cadena (medio de pago, día, límite de unidades). Antes de comprar, verificá el precio en el comercio. Si sos titular de alguna marca o comercio y querés que corrijamos o quitemos información, escribinos <span id="contact">por el repositorio del sitio en GitHub</span> y lo hacemos.</p>
 </div></footer>
@@ -114,7 +114,7 @@ const SIZES=[{id:'330',label:'Porrón 330 ml',l:.33},{id:'473',label:'Lata 473 m
 const FALLBACK={updatedAt:'2026-12-23T17:00:03.055Z',items:[["330","Día",2340,4680,"2x1"],["330","Carrefour",4400,4400,""],["330","Vea",4790,4790,""],["330","Disco",5150,5150,""],["330","Jumbo",5150,5150,""],["473","Día",2235,4470,"2x1"],["473","Carrefour",4300,4300,""],["473","ChangoMás",4469,4469,""],["473","Vea",4490,4490,""],["473","Jumbo",4500,4500,""],["710","Día",3225,6450,"2x1"],["710","Carrefour",6200,6200,""],["710","Vea",6390,6390,""],["710","Cordiez",6449,6449,""],["710","ChangoMás",6449,6449,""],["710","Jumbo",6550,6550,""],["710","Disco",7050,7050,""],["1000","ChangoMás",7299,7299,""],["1000","Carrefour",7300,7300,""],["1000","Vea",7390,7390,""],["1000","Jumbo",7738,7738,""],["1000","Disco",7834,7834,""]].map(([size,chain,price,listPrice,promo])=>({size,chain,price,listPrice,promo}))};
 let BASE=[],UPDATED=null;
 const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
-function load(d){UPDATED=d.updatedAt;BASE=d.items.filter(i=>SIZES.some(z=>z.id===i.size)&&i.price>0).map(i=>({key:i.size+'|'+i.chain,s:i.size,c:i.chain,p:i.price,pr:i.promo?`${i.promo} (lista ${fmt(i.listPrice)})`:''}))}
+function load(d){UPDATED=d.updatedAt;BASE=d.items.filter(i=>SIZES.some(z=>z.id===i.size)&&i.price>0).map(i=>({key:i.size+'|'+i.chain,s:i.size,c:i.chain,p:i.price,pr:[i.promo?`${i.promo} (lista ${fmt(i.listPrice)})`:'',i.source==='manual'&&i.checkedAt?`precio del ${new Date(i.checkedAt).toLocaleDateString('es-AR',{day:'numeric',month:'numeric',timeZone:'America/Argentina/Cordoba'})}`:''].filter(Boolean).join(' · ')}))}
 const KEY='heineken-cba-prices';
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 let size='710';
