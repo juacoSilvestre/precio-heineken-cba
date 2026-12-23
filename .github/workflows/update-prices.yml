@@ -1,0 +1,42 @@
+name: Update prices
+
+on:
+  schedule:
+    # Every day at 10:00 UTC (07:00 in Argentina).
+    - cron: '0 10 * * *'
+  workflow_dispatch: # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Collect prices
+        run: node scripts/update-prices.mjs
+        env:
+          PRICE_BOT_CONTACT: https://github.com/${{ github.repository }}
+
+      - name: Commit prices.json if it changed
+        run: |
+          if git diff --quiet -- prices.json; then
+            echo "No price changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prices.json
+          git commit -m "Update prices $(date -u +%Y-%m-%d)"
+          git push
