@@ -1,0 +1,61 @@
+# Precios de Heineken en Córdoba
+
+A one-page site that compares Heineken prices at supermarket chains in Córdoba, Argentina. It compares by size (porrón 330 ml, lata 473 ml, lata 710 ml, botella 1 L) and by price per litre. The prices update every day on their own.
+
+## How it works
+
+| File | What it does |
+|---|---|
+| `index.html` | The page. It loads `prices.json`, and if it can't, it uses a built-in copy of the prices. |
+| `prices.json` | Today's prices. The daily job rewrites it. |
+| `scripts/update-prices.mjs` | Collects the prices. It needs Node 20 or later and no packages. |
+| `.github/workflows/update-prices.yml` | Runs the script every day at 07:00 Argentina time and commits `prices.json`. |
+
+Source: [pricely.ar](https://pricely.ar), a public price comparator, for Día, Carrefour, Vea, Disco, Jumbo, Cordiez and ChangoMás. Its robots.txt allows product pages.
+
+La Anónima isn't collected. Its robots.txt disallows its search pages, and its product pages refuse automated requests.
+
+If a source fails on a given day, the script keeps that source's previous prices and lists the failure in `failedSources`.
+
+## Publish on GitHub Pages (free)
+
+1. Create a **public** repository on GitHub, for example `precio-h-cba`. Don't add a README.
+2. Push this folder to it, replacing `<your-user>` with your GitHub username:
+   ```powershell
+   git remote add origin https://github.com/<your-user>/precio-h-cba.git
+   git push -u origin main
+   ```
+3. In the repo, go to **Settings → Pages** and set **Source** to *Deploy from a branch*, **main**, **/ (root)**.
+4. Go to **Settings → Actions → General → Workflow permissions** and select **Read and write permissions**. This lets the daily job commit.
+5. Go to **Actions → Update prices → Run workflow** to test it once.
+
+The site will be at `https://<your-user>.github.io/precio-h-cba/`.
+
+## Run locally
+
+```powershell
+node scripts/update-prices.mjs
+```
+
+```powershell
+python -m http.server 8000
+```
+
+Then open http://localhost:8000. Opening `index.html` directly with a double-click shows the built-in prices instead of `prices.json`.
+
+## When it breaks
+
+- **Pricely changes its pages.** The Action log will show `FAIL <source>`. Fix the parsing in `scripts/update-prices.mjs`.
+- **GitHub pauses the schedule.** It does this after 60 days with no activity in the repo. Re-enable it in the Actions tab.
+- **Adding a chain covered by Pricely.** Add it to `CHAINS` in the script.
+
+## Keeping it low-risk
+
+This is not legal advice. These are the precautions the site already takes:
+
+- **Trademarks.** "Heineken" and the chain names appear only as plain text, to say which product and which store a price belongs to. The site has no logos or product photos, and the footer says it has no connection to Heineken or to any chain.
+- **Alcohol.** The footer carries the warning "Beber con moderación. Prohibida su venta a menores de 18 años."
+- **Accuracy.** The footer says prices are only a guide, that promos have conditions, and to check the price in the store.
+- **Scraping.** The script reads only pages that robots.txt allows. It runs once a day, waits 2 seconds between requests, and identifies itself in its User-Agent, which includes the repo's URL so site owners can reach you.
+- **Takedown.** On GitHub Pages the footer links to the repo's Issues page, so a brand or store can ask for a correction or removal. If anyone asks, remove the item.
+- **Privacy.** The site collects no visitor data: no cookies, no analytics, no forms.

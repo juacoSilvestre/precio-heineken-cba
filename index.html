@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Precios de Heineken en Córdoba</title>
+<meta name="claude:search" content="Comparador de precios de cerveza Heineken en las cadenas de supermercados de Córdoba, Argentina. Elegí un tamaño (porrón 330 ml, lata 473 ml, lata 710 ml, botella 1 L) para ver el precio de cada cadena en barras, ordenado por precio por litro y con las promos marcadas. Una tabla de mejores ofertas ordena todos los tamaños juntos y los precios se pueden editar para mantenerla al día.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1512);--ink:light-dark(#14161a,#e9efec);--mute:light-dark(#5b6560,#9fb0a8);--rule:light-dark(#e3e8e5,#24332d);--hero:#00463c;--lime:#e6f5c8;--red:#e0262f;--bar:light-dark(#00463c,#7cc4a6);--chip:light-dark(#eef5f1,#15241e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--hero);color:#fff;padding:36px 0 28px}
+header p{color:var(--lime);max-width:62ch;margin:12px 0 0}
+.figs{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:24px}
+.figs div{display:grid}.figs b{font:700 30px/1.1 "Inter Tight",sans-serif}.figs span{color:var(--lime);font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 18px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--bar);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--bar);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+section{padding:8px 0 36px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 7.5em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+.row .n{font-weight:600}.row .t{display:flex;align-items:center;gap:8px}
+.bar{height:26px;background:var(--bar);border-radius:3px;opacity:.85}
+.row.best .bar{background:var(--red);opacity:1}
+.row .p{text-align:end;font-variant-numeric:tabular-nums}.row .p small{display:block;color:var(--mute);font-size:13px}
+.promo{font-size:13px;color:var(--red);font-weight:600;white-space:nowrap}
+.note{color:var(--mute);font-size:14px;margin:10px 0 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td.num,th.num{text-align:end}
+tr.top td{background:var(--chip)}
+tr.top td:first-child{font-weight:700;color:var(--red)}
+input{font:16px Inter,sans-serif;width:7.5em;min-height:40px;padding:4px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);text-align:end}
+input.changed{border-color:var(--red)}
+.bar-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+footer{border-top:1px solid var(--rule);padding:20px 0 40px;color:var(--mute);font-size:14px}
+footer a{color:inherit}
+footer p{margin:0 0 10px;max-width:80ch}
+.legal{font-weight:700;color:var(--ink);letter-spacing:.02em}
+.tabs{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0;margin:18px 0 8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+@media(max-width:600px){
+.wrap{padding:0 16px}
+header{padding:22px 0 20px}
+h1{font-size:28px}
+header p{font-size:15px;margin-top:10px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.figs b{font-size:21px}.figs span{font-size:13px;line-height:1.3}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px -16px 4px;padding:10px 16px;box-shadow:0 1px 0 var(--rule)}
+.tabs button{padding:0 8px;width:100%}
+.row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n p" "t t";gap:4px 12px;padding:12px 0}
+.row .n{grid-area:n;align-self:end}.row .p{grid-area:p}.row .t{grid-area:t}
+.row .p{display:flex;align-items:baseline;gap:6px;font-weight:600}.row .p small{font-weight:400}
+.bar{height:14px;border-radius:7px}
+h2{font-size:24px}
+#tbl thead{display:none}
+#tbl tr{display:grid;grid-template-columns:2em minmax(0,1fr) auto;grid-template-areas:"rk ch pl" "rk sz pr" "rk pm pr";column-gap:10px;padding:12px 10px;border-bottom:1px solid var(--rule)}
+#tbl tr.top{background:var(--chip);border-radius:10px;border-bottom:0;margin-bottom:6px}
+#tbl td{padding:0;border:0;background:none}
+#tbl .rk{grid-area:rk;font:700 18px/1.3 "Inter Tight",sans-serif;color:var(--mute)}
+#tbl tr.top .rk{color:var(--red)}
+#tbl .ch{grid-area:ch;font-weight:600;font-size:16px}
+#tbl .sz{grid-area:sz;color:var(--mute);font-size:14px}
+#tbl .pm{grid-area:pm;color:var(--red);font-size:13px;font-weight:600}
+#tbl .pl{grid-area:pl;font:700 18px/1.3 "Inter Tight",sans-serif;text-align:end}
+#tbl .pl::after{content:" /L";font:400 13px Inter,sans-serif;color:var(--mute)}
+#tbl .pr{grid-area:pr;text-align:end;align-self:end}
+#tbl input{width:6.5em;min-height:44px;font-size:16px}
+}
+</style></head>
+<body>
+<header><div class="wrap">
+<h1 id="headline">Heineken en Córdoba: el 2x1 de Día es el litro más barato</h1>
+<p>Precios de Heineken en las cadenas de supermercados que operan en Córdoba, comparados por tamaño y por precio por litro. Los precios en promo se muestran como precio efectivo por unidad y se actualizan todos los días.</p>
+<div class="figs" id="figs"></div>
+</div></header>
+
+<main class="wrap">
+<section>
+<div class="tabs" id="tabs" role="group" aria-label="Tamaño"></div>
+<div id="bars"></div>
+<p class="note">La barra roja es la más barata de ese tamaño. Entre paréntesis, el precio por litro.</p>
+</section>
+
+<section>
+<h2>Las 10 mejores ofertas</h2>
+<p class="note">Todos los tamaños, ordenados por precio por litro. Podés corregir un precio si en la góndola es distinto; tu cambio queda en este navegador hasta la próxima actualización.</p>
+<table id="tbl">
+<thead><tr><th>#</th><th>Cadena</th><th>Tamaño</th><th class="num">Precio ($)</th><th class="num">Por litro</th><th>Promo</th></tr></thead>
+<tbody></tbody>
+</table>
+<div class="bar-actions"><button id="reset" type="button">Volver a los precios del día</button><span class="note" id="status"></span></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p class="legal">BEBER CON MODERACIÓN. PROHIBIDA SU VENTA A MENORES DE 18 AÑOS.</p>
+<p>Precios actualizados automáticamente una vez por día. Última actualización: <b id="upd">…</b> (hora de Córdoba). Fuente: el comparador público <a href="https://pricely.ar/product/7793147571283">Pricely</a>, que publica los precios de la tienda online de cada cadena. Se excluyen las cadenas sin sucursales en Córdoba.</p>
+<p>Sitio informativo e independiente, sin fines comerciales. No vende productos, no tiene relación con Heineken ni con ninguna de las cadenas mencionadas, y no recibe pagos de ellas. Las marcas y nombres comerciales pertenecen a sus respectivos titulares y se mencionan solo para identificar los productos y los comercios.</p>
+<p>Los precios son orientativos: pueden no coincidir con los de cada sucursal, cambiar sin aviso o contener errores, y las promociones tienen condiciones propias de cada cadena (medio de pago, día, límite de unidades). Antes de comprar, verificá el precio en el comercio. Si sos titular de alguna marca o comercio y querés que corrijamos o quitemos información, escribinos <span id="contact">por el repositorio del sitio en GitHub</span> y lo hacemos.</p>
+</div></footer>
+
+<script>
+{
+const SIZES=[{id:'330',label:'Porrón 330 ml',l:.33},{id:'473',label:'Lata 473 ml',l:.473},{id:'710',label:'Lata 710 ml',l:.71},{id:'1000',label:'Botella 1 L',l:1}];
+// Fallback used only if prices.json can't be loaded (e.g. opening the file directly).
+const FALLBACK={updatedAt:'2026-12-23T17:00:03.055Z',items:[["330","Día",2340,4680,"2x1"],["330","Carrefour",4400,4400,""],["330","Vea",4790,4790,""],["330","Disco",5150,5150,""],["330","Jumbo",5150,5150,""],["473","Día",2235,4470,"2x1"],["473","Carrefour",4300,4300,""],["473","ChangoMás",4469,4469,""],["473","Vea",4490,4490,""],["473","Jumbo",4500,4500,""],["710","Día",3225,6450,"2x1"],["710","Carrefour",6200,6200,""],["710","Vea",6390,6390,""],["710","Cordiez",6449,6449,""],["710","ChangoMás",6449,6449,""],["710","Jumbo",6550,6550,""],["710","Disco",7050,7050,""],["1000","ChangoMás",7299,7299,""],["1000","Carrefour",7300,7300,""],["1000","Vea",7390,7390,""],["1000","Jumbo",7738,7738,""],["1000","Disco",7834,7834,""]].map(([size,chain,price,listPrice,promo])=>({size,chain,price,listPrice,promo}))};
+let BASE=[],UPDATED=null;
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
+function load(d){UPDATED=d.updatedAt;BASE=d.items.filter(i=>SIZES.some(z=>z.id===i.size)&&i.price>0).map(i=>({key:i.size+'|'+i.chain,s:i.size,c:i.chain,p:i.price,pr:i.promo?`${i.promo} (lista ${fmt(i.listPrice)})`:''}))}
+const KEY='heineken-cba-prices';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+let size='710';
+const $=i=>document.getElementById(i);
+const ars=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const edit=r=>{const e=saved[r.key];return e&&e.base===r.p?e.v:null};
+const data=()=>BASE.map(r=>({...r,p:edit(r)??r.p,edited:edit(r)!=null})).map(r=>({...r,pl:r.p/SIZES.find(z=>z.id===r.s).l}));
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
+
+function draw(){
+ const all=data();
+ $('tabs').innerHTML=SIZES.map(z=>`<button type="button" data-s="${z.id}" aria-pressed="${z.id===size}">${z.label}</button>`).join('');
+ const rows=all.filter(r=>r.s===size).sort((a,b)=>a.p-b.p);
+ const max=Math.max(...rows.map(r=>r.p));
+ $('bars').innerHTML=rows.map((r,i)=>`<div class="row${i===0?' best':''}"><span class="n">${esc(r.c)}</span><span class="t"><span class="bar" style="width:${(r.p/max*100).toFixed(1)}%"></span>${r.pr?`<span class="promo">${esc(r.pr.split(' (')[0])}</span>`:''}</span><span class="p">${ars(r.p)}<small>(${ars(r.pl)}/L)</small></span></div>`).join('');
+ const ranked=[...all].sort((a,b)=>a.pl-b.pl);
+ $('tbl').tBodies[0].innerHTML=ranked.slice(0,10).map((r,i)=>`<tr class="${i<3?'top':''}"><td class="rk">${i+1}</td><td class="ch">${esc(r.c)}</td><td class="sz">${SIZES.find(z=>z.id===r.s).label}</td><td class="num pr"><input id="p-${r.key.replace('|','-')}" data-k="${esc(r.key)}" inputmode="numeric" aria-label="Precio ${esc(r.c)} ${r.s}" value="${Math.round(r.p)}" class="${r.edited?'changed':''}"></td><td class="num pl">${ars(r.pl)}</td><td class="pm">${esc(r.pr)}</td></tr>`).join('');
+ const b=ranked[0],full=Math.min(...all.filter(r=>!r.pr).map(r=>r.pl));
+ $('headline').textContent=`Heineken en Córdoba: ${b.s==='330'?'el':'la'} ${SIZES.find(z=>z.id===b.s).label.toLowerCase()} de ${b.c} es el litro más barato`;
+ $('figs').innerHTML=[[ars(b.pl)+'/L',`mejor oferta: ${b.c}, ${SIZES.find(z=>z.id===b.s).label}`],[ars(full)+'/L','mejor precio sin promo'],[String(new Set(all.map(r=>r.c)).size),'cadenas comparadas']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+ const ne=all.filter(r=>r.edited).length;$('status').textContent=ne?`${ne} precio(s) editado(s) por vos`:'';
+ $('upd').textContent=UPDATED?new Date(UPDATED).toLocaleString('es-AR',{dateStyle:'long',timeStyle:'short',timeZone:'America/Argentina/Cordoba'}):'';
+}
+$('tabs').addEventListener('click',e=>{const s=e.target.closest('button')?.dataset.s;if(s){size=s;draw()}});
+$('tbl').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const v=parseFloat(String(e.target.value).replace(/[^\d,.]/g,'').replace(/\./g,'').replace(',','.'));const base=BASE.find(r=>r.key===k).p;if(v>0&&v!==base)saved[k]={v,base};else delete saved[k];store();draw()});
+{const h=location.hostname.match(/^([\w-]+)\.github\.io$/),r=location.pathname.split('/').filter(Boolean)[0];if(h&&r){const l=document.createElement('a');l.href=`https://github.com/${h[1]}/${r}/issues`;l.textContent='abriendo un issue en GitHub';$('contact').replaceChildren(l)}}
+$('reset').addEventListener('click',()=>{saved={};store();draw()});
+fetch('prices.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(load,()=>load(FALLBACK)).then(()=>{try{draw()}catch(e){load(FALLBACK);draw()}});
+}
+</script>
+</body>
+</html>
