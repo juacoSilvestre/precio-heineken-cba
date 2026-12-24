@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T18:32:55.557Z",
+  "updatedAt": "2026-12-24T17:03:40.215Z",
   "failedSources": [],
   "items": [
     {
@@ -10,7 +10,7 @@
       "promo": "",
       "url": "https://superprecio.ar/searchgrouped?search=7793147009137",
       "product": "Cerveza rubia Heineken 330 ml",
-      "checkedAt": "2026-12-23T18:32:55.556Z",
+      "checkedAt": "2026-12-24T17:03:40.214Z",
       "source": "superprecio"
     },
     {
@@ -21,7 +21,7 @@
       "promo": "",
       "url": "https://superprecio.ar/searchgrouped?search=7793147009137",
       "product": "Cerveza rubia Heineken 330 ml",
-      "checkedAt": "2026-12-23T18:32:55.556Z",
+      "checkedAt": "2026-12-24T17:03:40.214Z",
       "source": "superprecio"
     },
     {
@@ -32,7 +32,7 @@
       "promo": "",
       "url": "https://superprecio.ar/searchgrouped?search=7793147009137",
       "product": "Cerveza rubia Heineken 330 ml",
-      "checkedAt": "2026-12-23T18:32:55.556Z",
+      "checkedAt": "2026-12-24T17:03:40.214Z",
       "source": "superprecio"
     },
     {
@@ -43,7 +43,7 @@
       "promo": "",
       "url": "https://superprecio.ar/searchgrouped?search=7793147009137",
       "product": "Cerveza rubia Heineken 330 ml",
-      "checkedAt": "2026-12-23T18:32:55.556Z",
+      "checkedAt": "2026-12-24T17:03:40.214Z",
       "source": "superprecio"
     },
     {
@@ -54,7 +54,7 @@
       "promo": "",
       "url": "https://superprecio.ar/searchgrouped?search=7793147573133",
       "product": "Cerveza Rubia Heineken No Retornable 330 Ml",
-      "checkedAt": "2026-12-23T18:32:55.556Z",
+      "checkedAt": "2026-12-24T17:03:40.214Z",
       "source": "superprecio"
     },
     {
@@ -65,7 +65,29 @@
       "promo": "",
       "url": "https://superprecio.ar/searchgrouped?search=7793147009199",
       "product": "Cerveza rubia Heineken 473 ml",
-      "checkedAt": "2026-12-23T18:32:55.556Z",
+      "checkedAt": "2026-12-24T17:03:40.214Z",
+      "source": "superprecio"
+    },
+    {
+      "size": "473",
+      "chain": "Disco",
+      "price": 2700,
+      "listPrice": 2700,
+      "promo": "",
+      "url": "https://superprecio.ar/searchgrouped?search=7793147009199",
+      "product": "Cerveza rubia Heineken 473 ml",
+      "checkedAt": "2026-12-24T17:03:40.214Z",
+      "source": "superprecio"
+    },
+    {
+      "size": "473",
+      "chain": "Jumbo",
+      "price": 2700,
+      "listPrice": 2700,
+      "promo": "",
+      "url": "https://superprecio.ar/searchgrouped?search=7793147009199",
+      "product": "Cerveza rubia Heineken 473 ml",
+      "checkedAt": "2026-12-24T17:03:40.214Z",
       "source": "superprecio"
     },
     {
@@ -76,7 +98,7 @@
       "promo": "",
       "url": "https://superprecio.ar/searchgrouped?search=7793147009199",
       "product": "Cerveza rubia Heineken 473 ml",
-      "checkedAt": "2026-12-23T18:32:55.556Z",
+      "checkedAt": "2026-12-24T17:03:40.214Z",
       "source": "superprecio"
     },
     {
@@ -87,7 +109,7 @@
       "promo": "",
       "url": "https://superprecio.ar/searchgrouped?search=7793147009199",
       "product": "Cerveza rubia Heineken 473 ml",
-      "checkedAt": "2026-12-23T18:32:55.556Z",
+      "checkedAt": "2026-12-24T17:03:40.214Z",
       "source": "superprecio"
     },
     {
@@ -98,7 +120,7 @@
       "promo": "",
       "url": "https://superprecio.ar/searchgrouped?search=7793147571283",
       "product": "Cerveza rubia Heineken 710 ml",
-      "checkedAt": "2026-12-23T18:32:55.556Z",
+      "checkedAt": "2026-12-24T17:03:40.214Z",
       "source": "superprecio"
     },
     {
@@ -109,7 +131,18 @@
       "promo": "",
       "url": "https://superprecio.ar/searchgrouped?search=7793147571283",
       "product": "Cerveza rubia Heineken 710 ml",
-      "checkedAt": "2026-12-23T18:32:55.556Z",
+      "checkedAt": "2026-12-24T17:03:40.214Z",
+      "source": "superprecio"
+    },
+    {
+      "size": "710",
+      "chain": "Cordiez",
+      "price": 5679,
+      "listPrice": 5679,
+      "promo": "",
+      "url": "https://superprecio.ar/searchgrouped?search=7793147571283",
+      "product": "Cerveza rubia Heineken 710 ml",
+      "checkedAt": "2026-12-24T17:03:40.214Z",
       "source": "superprecio"
     },
     {
@@ -120,7 +153,7 @@
       "promo": "",
       "url": "https://superprecio.ar/searchgrouped?search=7793147571283",
       "product": "Cerveza rubia Heineken 710 ml",
-      "checkedAt": "2026-12-23T18:32:55.556Z",
+      "checkedAt": "2026-12-24T17:03:40.214Z",
       "source": "superprecio"
     },
     {
@@ -131,18 +164,7 @@
       "promo": "",
       "url": "https://superprecio.ar/searchgrouped?search=7793147571283",
       "product": "Cerveza rubia Heineken 710 ml",
-      "checkedAt": "2026-12-23T18:32:55.556Z",
-      "source": "superprecio"
-    },
-    {
-      "size": "710",
-      "chain": "Cordiez",
-      "price": 6449,
-      "listPrice": 6449,
-      "promo": "",
-      "url": "https://superprecio.ar/searchgrouped?search=7793147571283",
-      "product": "Cerveza rubia Heineken 710 ml",
-      "checkedAt": "2026-12-23T18:32:55.556Z",
+      "checkedAt": "2026-12-24T17:03:40.214Z",
       "source": "superprecio"
     },
     {
@@ -153,7 +175,7 @@
       "promo": "",
       "url": "https://superprecio.ar/searchgrouped?search=7793147000899",
       "product": "Cerveza rubia Heineken retornable 1 lt",
-      "checkedAt": "2026-12-23T18:32:55.556Z",
+      "checkedAt": "2026-12-24T17:03:40.214Z",
       "source": "superprecio"
     },
     {
@@ -164,7 +186,7 @@
       "promo": "",
       "url": "https://superprecio.ar/searchgrouped?search=7793147000899",
       "product": "Cerveza rubia Heineken retornable 1 lt",
-      "checkedAt": "2026-12-23T18:32:55.556Z",
+      "checkedAt": "2026-12-24T17:03:40.214Z",
       "source": "superprecio"
     },
     {
@@ -175,7 +197,7 @@
       "promo": "",
       "url": "https://superprecio.ar/searchgrouped?search=7793147000899",
       "product": "Cerveza rubia Heineken retornable 1 lt",
-      "checkedAt": "2026-12-23T18:32:55.556Z",
+      "checkedAt": "2026-12-24T17:03:40.214Z",
       "source": "superprecio"
     },
     {
@@ -186,7 +208,7 @@
       "promo": "",
       "url": "https://superprecio.ar/searchgrouped?search=7793147000899",
       "product": "Cerveza rubia Heineken retornable 1 lt",
-      "checkedAt": "2026-12-23T18:32:55.556Z",
+      "checkedAt": "2026-12-24T17:03:40.214Z",
       "source": "superprecio"
     },
     {
@@ -197,7 +219,7 @@
       "promo": "",
       "url": "https://superprecio.ar/searchgrouped?search=7793147000899",
       "product": "Cerveza rubia Heineken retornable 1 lt",
-      "checkedAt": "2026-12-23T18:32:55.556Z",
+      "checkedAt": "2026-12-24T17:03:40.214Z",
       "source": "superprecio"
     }
   ]
